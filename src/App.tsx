@@ -10,7 +10,8 @@ import {
   setupIonicReact
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { ellipse, square, triangle } from 'ionicons/icons';
+// Importamos iconos representativos para una agencia de Marketing
+import { rocketOutline, layersOutline, chatbubblesOutline } from 'ionicons/icons';
 import Tab1 from './pages/Tab1';
 import Tab2 from './pages/Tab2';
 import Tab3 from './pages/Tab3';
@@ -23,7 +24,7 @@ import '@ionic/react/css/normalize.css';
 import '@ionic/react/css/structure.css';
 import '@ionic/react/css/typography.css';
 
-/* Optional CSS utils that can be commented out */
+/* Optional CSS utils */
 import '@ionic/react/css/padding.css';
 import '@ionic/react/css/float-elements.css';
 import '@ionic/react/css/text-alignment.css';
@@ -33,13 +34,7 @@ import '@ionic/react/css/display.css';
 
 /**
  * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
  */
-
-/* import '@ionic/react/css/palettes/dark.always.css'; */
-/* import '@ionic/react/css/palettes/dark.class.css'; */
 import '@ionic/react/css/palettes/dark.system.css';
 
 /* Theme variables */
@@ -52,32 +47,39 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonTabs>
         <IonRouterOutlet>
-          <Route exact path="/tab1">
+          {/* Mantenemos tus componentes pero con rutas descriptivas para la agencia */}
+          <Route exact path="/agencia">
             <Tab1 />
           </Route>
-          <Route exact path="/tab2">
+          <Route exact path="/servicios">
             <Tab2 />
           </Route>
-          <Route path="/tab3">
+          <Route path="/contacto">
             <Tab3 />
           </Route>
           <Route exact path="/">
-            <Redirect to="/tab1" />
+            <Redirect to="/agencia" />
           </Route>
         </IonRouterOutlet>
-        <IonTabBar slot="bottom">
-          <IonTabButton tab="tab1" href="/tab1">
-            <IonIcon aria-hidden="true" icon={triangle} />
-            <IonLabel>Tab 1</IonLabel>
+
+        {/* Presentación profesional del Menú (Tab Bar) */}
+        <IonTabBar slot="bottom" style={{ height: '65px' }}>
+          
+          <IonTabButton tab="agencia" href="/agencia">
+            <IonIcon aria-hidden="true" icon={rocketOutline} />
+            <IonLabel>Agencia</IonLabel>
           </IonTabButton>
-          <IonTabButton tab="tab2" href="/tab2">
-            <IonIcon aria-hidden="true" icon={ellipse} />
-            <IonLabel>Tab 2</IonLabel>
+
+          <IonTabButton tab="servicios" href="/servicios">
+            <IonIcon aria-hidden="true" icon={layersOutline} />
+            <IonLabel>Servicios</IonLabel>
           </IonTabButton>
-          <IonTabButton tab="tab3" href="/tab3">
-            <IonIcon aria-hidden="true" icon={square} />
-            <IonLabel>Tab 3</IonLabel>
+
+          <IonTabButton tab="contacto" href="/contacto">
+            <IonIcon aria-hidden="true" icon={chatbubblesOutline} />
+            <IonLabel>Hablemos</IonLabel>
           </IonTabButton>
+
         </IonTabBar>
       </IonTabs>
     </IonReactRouter>
